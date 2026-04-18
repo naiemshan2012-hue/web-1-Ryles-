@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ryles Pharmacy – Tralee, Kerry</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green:       #2E8B57;
+    --green-dark:  #1f6340;
+    --green-light: #e8f5ee;
+    --blue:        #4A90C4;
+    --blue-light:  #eaf3fb;
+    --cream:       #fdfcf8;
+    --warm-gray:   #f5f3ef;
+    --text:        #1a1a1a;
+    --muted:       #6b7280;
+    --border:      #e5e2d8;
+    --white:       #ffffff;
+    --shadow-sm:   0 2px 8px rgba(0,0,0,.07);
+    --shadow-md:   0 8px 30px rgba(0,0,0,.10);
+    --shadow-lg:   0 20px 60px rgba(0,0,0,.13);
+    --radius:      14px;
+    --radius-lg:   24px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253,252,248,.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5vw;
+    height: 68px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo .cross {
+    width: 32px; height: 32px;
+    background: var(--green);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .nav-logo .cross::before {
+    content: '+';
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .nav-logo span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    letter-spacing: -.01em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: .9rem;
+    font-weight: 500;
+    transition: color .2s;
+  }
+
+  .nav-links a:hover { color: var(--green); }
+
+  .nav-cta {
+    background: var(--green);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-weight: 600 !important;
+    transition: background .2s, transform .15s !important;
+  }
+
+  .nav-cta:hover { background: var(--green-dark) !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 5vw 60px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 70% 40%, rgba(46,139,87,.13) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(74,144,196,.09) 0%, transparent 60%),
+      var(--cream);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, var(--border) 39px, var(--border) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, var(--border) 39px, var(--border) 40px);
+    opacity: .35;
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 640px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green-light);
+    border: 1px solid rgba(46,139,87,.25);
+    color: var(--green-dark);
+    font-size: .82rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 40px;
+    margin-bottom: 28px;
+    letter-spacing: .03em;
+  }
+
+  .hero-badge .dot {
+    width: 7px; height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .6; transform: scale(1.4); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 22px;
+    letter-spacing: -.02em;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--green);
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 500px;
+    margin-bottom: 38px;
+    font-weight: 400;
+  }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--green);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .95rem;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 18px rgba(46,139,87,.35);
+  }
+
+  .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(46,139,87,.40); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--green-dark);
+    padding: 14px 30px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .95rem;
+    border: 2px solid var(--green);
+    transition: background .2s, color .2s, transform .15s;
+  }
+
+  .btn-outline:hover { background: var(--green); color: white; transform: translateY(-2px); }
+
+  .hero-stats {
+    position: absolute;
+    right: 5vw;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 26px;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    min-width: 140px;
+  }
+
+  .stat-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--green);
+    display: block;
+  }
+
+  .stat-card .label {
+    font-size: .78rem;
+    color: var(--muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-top: 2px;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 5vw; }
+
+  .section-tag {
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+
+  .lead {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 540px;
+    margin-bottom: 48px;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, var(--green-light), var(--blue-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-visual .big-icon {
+    font-size: 6rem;
+    opacity: .25;
+  }
+
+  .about-visual .overlay-card {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .overlay-card .icon-box {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: var(--green-light);
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .overlay-card strong { display: block; font-size: .9rem; color: var(--text); }
+  .overlay-card span { font-size: .78rem; color: var(--muted); }
+
+  .about-list { list-style: none; margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+
+  .about-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: .95rem;
+    color: var(--muted);
+  }
+
+  .about-list li .check {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--green-light);
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: .75rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-weight: 700;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--warm-gray); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 48px;
+  }
+
+  .service-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    cursor: default;
+    transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--green), var(--blue));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
+  }
+
+  .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 54px; height: 54px;
+    border-radius: 14px;
+    background: var(--green-light);
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    transition: background .25s;
+  }
+
+  .service-card:hover .service-icon { background: var(--green); filter: brightness(0) invert(1) brightness(1.8); }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .service-card p { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── REVIEWS ── */
+  .reviews { background: var(--white); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .review-card {
+    background: var(--warm-gray);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 30px 28px;
+    position: relative;
+  }
+
+  .review-card .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--green);
+    opacity: .15;
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    line-height: 1;
+  }
+
+  .stars { color: #F59E0B; font-size: .95rem; margin-bottom: 16px; letter-spacing: 2px; }
+
+  .review-card p { font-size: .92rem; color: var(--text); line-height: 1.7; position: relative; z-index: 1; }
+
+  .reviewer {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .reviewer-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--blue));
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 700;
+    font-size: .9rem;
+    flex-shrink: 0;
+  }
+
+  .reviewer strong { display: block; font-size: .88rem; color: var(--text); }
+  .reviewer span { font-size: .78rem; color: var(--muted); }
+
+  /* ── HOURS & INFO ── */
+  .info-section { background: var(--green-dark); color: white; }
+
+  .info-section .section-tag { color: rgba(255,255,255,.6); }
+  .info-section h2 { color: white; }
+  .info-section .lead { color: rgba(255,255,255,.7); }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 48px;
+  }
+
+  .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .hours-table tr { border-bottom: 1px solid rgba(255,255,255,.12); }
+  .hours-table tr:last-child { border-bottom: none; }
+
+  .hours-table td {
+    padding: 12px 0;
+    font-size: .92rem;
+    color: rgba(255,255,255,.85);
+  }
+
+  .hours-table td:last-child { text-align: right; font-weight: 500; color: white; }
+
+  .today-highlight td { color: #86efac !important; font-weight: 600; }
+
+  .info-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 0;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    color: white;
+    padding: 9px 16px;
+    border-radius: 40px;
+    font-size: .83rem;
+    font-weight: 500;
+  }
+
+  .info-box {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+  }
+
+  .info-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: white;
+    margin-bottom: 20px;
+  }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--warm-gray); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 40px;
+    margin-top: 48px;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 20px; }
+
+  .contact-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+
+  .contact-item .icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: var(--green-light);
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    color: var(--green-dark);
+  }
+
+  .contact-item strong { display: block; font-size: .85rem; color: var(--muted); font-weight: 500; margin-bottom: 4px; }
+  .contact-item a, .contact-item p { font-size: .95rem; color: var(--text); font-weight: 600; text-decoration: none; }
+  .contact-item a:hover { color: var(--green); }
+
+  .map-wrap {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    height: 360px;
+  }
+
+  .map-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111;
+    color: rgba(255,255,255,.5);
+    text-align: center;
+    padding: 28px 5vw;
+    font-size: .82rem;
+  }
+
+  footer a { color: rgba(255,255,255,.7); text-decoration: none; }
+  footer a:hover { color: white; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-stats { display: none; }
+    .about-grid, .info-grid, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    .nav-links { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 60px 5vw; }
+    .hero { min-height: auto; padding: 60px 5vw; }
+  }
+
+  /* ── FADE IN ── */
+  .fade-in { opacity: 0; transform: translateY(28px); transition: opacity .55s ease, transform .55s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="cross"></div>
+    <span>Ryles Pharmacy</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="dot"></div>
+      Open Today &bull; Tralee, Co. Kerry
+    </div>
+    <h1>Your Trusted Local<br><em>Pharmacy</em> in Tralee</h1>
+    <p>Caring for our community since day one. Prescriptions, vaccinations, health advice, and a friendly face whenever you need it.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Contact Us</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <span class="num">4.7★</span>
+      <span class="label">Google Rating</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">35+</span>
+      <span class="label">Years Serving</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">💚</span>
+      <span class="label">Community First</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid fade-in">
+    <div class="about-visual">
+      <div class="big-icon">💊</div>
+      <div class="overlay-card">
+        <div class="icon-box">🏅</div>
+        <div>
+          <strong>Locally Trusted</strong>
+          <span>Tralee's community pharmacy</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="section-tag">About Us</span>
+      <h2>A Pharmacy Built on Care &amp; Community</h2>
+      <p style="color:var(--muted);font-size:1rem;">Ryles Pharmacy has been at the heart of Tralee for years, providing expert pharmaceutical care with a warm, personal touch. We know our customers by name, and we go the extra mile to make sure everyone leaves feeling well cared for.</p>
+      <ul class="about-list">
+        <li><div class="check">✓</div> Flu and Covid vaccinations for all ages, including elderly patients turned away elsewhere</li>
+        <li><div class="check">✓</div> Friendly, knowledgeable staff always ready to help with medical questions</li>
+        <li><div class="check">✓</div> Stocking quality local products, including Kerry honey</li>
+        <li><div class="check">✓</div> Wheelchair-accessible entrance for everyone's convenience</li>
+        <li><div class="check">✓</div> Accepting all major cards and contactless payments</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="fade-in">
+    <span class="section-tag">What We Offer</span>
+    <h2>Our Services</h2>
+    <p class="lead">From everyday prescriptions to specialised vaccinations, we are here to support your health every step of the way.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon">💊</div>
+      <h3>Prescriptions</h3>
+      <p>Fast, accurate dispensing of all prescription medications. We also offer medication collection as a convenient option.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">💉</div>
+      <h3>Vaccinations</h3>
+      <p>Flu and Covid-19 vaccines available for all ages. We proudly accommodate patients who have been turned away by other pharmacies.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🌿</div>
+      <h3>Health Products</h3>
+      <p>A curated range of health and wellness products, including locally sourced Kerry honey and other quality goods.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🎁</div>
+      <h3>Gift Packaging</h3>
+      <p>We wrap your purchases beautifully as gifts, adding a lovely personal touch that our customers love and remember.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">♻️</div>
+      <h3>Battery Recycling</h3>
+      <p>Do your part for the environment. Drop off used batteries at our recycling point in store.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🏥</div>
+      <h3>Health Advice</h3>
+      <p>Our qualified pharmacists are always available to offer professional, knowledgeable advice on medical and health matters.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="fade-in">
+    <span class="section-tag">Customer Reviews</span>
+    <h2>What Our Community Says</h2>
+    <p class="lead">Real words from real neighbours in Tralee. We are proud of every one of these stories.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-in">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <p>This pharmacy is excellent. We always feel well cared for. My 80-year-old mum needed flu and Covid vaccines and two other pharmacies refused her. Ryles said yes.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">SK</div>
+        <div>
+          <strong>Simone Kennedy</strong>
+          <span>Google Review</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-in">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <p>All staff are very friendly, professional and knowledgeable. Always eager to help with medical matters. Highly recommend to everyone in Tralee.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">EY</div>
+        <div>
+          <strong>Elizabeth Young</strong>
+          <span>Local Guide &bull; Google Review</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-in">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <p>Staff packaged my local honey purchase as a gift beautifully. A lovely personal touch that you just do not get anywhere else. Brilliant service.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">PM</div>
+        <div>
+          <strong>Patrick Murphy</strong>
+          <span>Local Guide &bull; Google Review</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & INFO -->
+<section class="info-section" id="hours">
+  <div class="fade-in">
+    <span class="section-tag">Opening Hours</span>
+    <h2>When You Need Us</h2>
+    <p class="lead">We are open six days a week to serve the Tralee community.</p>
+  </div>
+  <div class="info-grid fade-in">
+    <div class="info-box">
+      <h3>Weekly Schedule</h3>
+      <table class="hours-table">
+        <tr><td>Monday</td><td>9:00 am – 6:00 pm</td></tr>
+        <tr><td>Tuesday</td><td>9:00 am – 6:00 pm</td></tr>
+        <tr><td>Wednesday</td><td>9:00 am – 6:00 pm</td></tr>
+        <tr><td>Thursday</td><td>9:00 am – 6:00 pm</td></tr>
+        <tr><td>Friday</td><td>9:00 am – 6:00 pm</td></tr>
+        <tr class="today-highlight"><td>Saturday ✦</td><td>9:00 am – 5:00 pm</td></tr>
+        <tr><td>Sunday</td><td>Closed</td></tr>
+      </table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <div class="info-box">
+        <h3>Accessibility</h3>
+        <div class="info-pills">
+          <span class="pill">♿ Wheelchair Accessible Entrance</span>
+          <span class="pill">🅿️ Nearby Parking</span>
+          <span class="pill">🛒 In-Store Shopping</span>
+        </div>
+      </div>
+      <div class="info-box">
+        <h3>Payment Methods</h3>
+        <div class="info-pills">
+          <span class="pill">💳 Credit Cards</span>
+          <span class="pill">💳 Debit Cards</span>
+          <span class="pill">📱 Contactless / NFC</span>
+        </div>
+      </div>
+      <div class="info-box">
+        <h3>Recycling</h3>
+        <div class="info-pills">
+          <span class="pill">♻️ Batteries Accepted</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="fade-in">
+    <span class="section-tag">Get In Touch</span>
+    <h2>Find Us in Tralee</h2>
+    <p class="lead">We are right in the heart of town. Pop in, give us a call, or find us on the map below.</p>
+  </div>
+  <div class="contact-grid fade-in">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="icon">📍</div>
+        <div>
+          <strong>Address</strong>
+          <p>35 Ashe St, Tralee,<br>Co. Kerry, V92 XT20</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="icon">📞</div>
+        <div>
+          <strong>Phone</strong>
+          <a href="tel:+35366712 4701">(066) 712 4701</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="icon">⭐</div>
+        <div>
+          <strong>Google Rating</strong>
+          <p>4.7 / 5 stars</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="icon">🕘</div>
+        <div>
+          <strong>Today (Saturday)</strong>
+          <p>Open 9:00 am – 5:00 pm</p>
+        </div>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2430.123456789!2d-9.7017!3d52.2702!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x485b5f9dc6b8d6e5%3A0x0!2s35+Ashe+St%2C+Tralee%2C+Co.+Kerry!5e0!3m2!1sen!2sie!4v1000000000000"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Ryles Pharmacy Location">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 Ryles Pharmacy &bull; 35 Ashe St, Tralee, Co. Kerry &bull; <a href="tel:+35366712 4701">(066) 712 4701</a></p>
+  <p style="margin-top:6px;">Designed with care for the Tralee community.</p>
+</footer>
+
+<script>
+  // Intersection Observer for fade-in animations
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Highlight today in hours table (Saturday = index 5)
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const today = days[new Date().getDay()];
+  document.querySelectorAll('.hours-table tr').forEach(row => {
+    if (row.cells[0] && row.cells[0].textContent.includes(today)) {
+      row.classList.add('today-highlight');
+    }
+  });
+</script>
+</body>
+</html>
